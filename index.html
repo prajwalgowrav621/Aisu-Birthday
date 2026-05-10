@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY BIRTHDAY AICHU ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<script>
+    function openMemory(id){
+    document.getElementById(id).style.display="flex";
+}
+</script>
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffe6f0,#ffd6e8,#fff0f5);
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* INTRO */
+#intro {
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:radial-gradient(circle,#ff66a3,#ff3385);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    z-index:5000;
+    text-align:center;
+}
+
+/* NAV */
+nav {
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(12px);
+    padding:12px 25px;
+    border-radius:30px;
+    display:flex;
+    gap:20px;
+    z-index:1000;
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+}
+
+nav a {
+    text-decoration:none;
+    color:#d63384;
+    font-weight:500;
+    position:relative;
+}
+
+nav a::after {
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#ff4d88;
+    transition:0.3s;
+}
+
+nav a:hover::after {
+    width:100%;
+}
+
+/* SECTION */
+section {
+    min-height:100vh;
+    padding:120px 20px;
+    text-align:center;
+}
+
+/* CARD */
+.card {
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    margin:20px auto;
+    width:80%;
+}
+
+/* HEART */
+.heart {
+    position:fixed;
+    pointer-events:none;
+    filter:drop-shadow(0 0 6px pink);
+    font-size:20px;
+    will-change: transform, opacity;
+}
+
+/* MESSAGE */
+.msg {
+    position: fixed;
+    color: #ff4d88;
+    font-weight: bold;
+    animation: fadeUp 1.5s forwards;
+}
+@keyframes fadeUp {
+    to { opacity: 0; transform: translateY(-40px); }
+}
+
+/* BUTTON */
+.btn {
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+}
+
+/* HEART BUTTON */
+.big-heart {
+    font-size:60px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* MODAL */
+.modal {
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(8px);
+    justify-content:center;
+    align-items:center;
+    z-index:3000;
+}
+.modal-content {
+    background:white;
+    padding:30px;
+    border-radius:20px;
+}
+
+/* PROGRESS */
+#progress {
+    width:80%;
+    height:20px;
+    background:#ddd;
+    margin:20px auto;
+    border-radius:10px;
+}
+#fill {
+    height:100%;
+    width:0%;
+    background:#ff4d88;
+    border-radius:10px;
+}
+.memory-buttons {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.modal-content img {
+    margin:20px 0;
+    max-width:100%;
+}
+/* VOICE SECTION IMPROVEMENT */
+#voice {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+/* TITLE */
+#voice h2 {
+    font-size:3rem;
+    color:#d63384;
+    margin-bottom:10px;
+}
+
+/* SUBTEXT */
+#voice h3 {
+    font-weight:400;
+    color:#444;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+/* AUDIO PLAYER */
+#voice audio {
+    width:350px;
+    max-width:90%;
+    border-radius:20px;
+    padding:10px;
+    background:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* EXTRA SOFT GLOW */
+#voice audio:hover {
+    transform:scale(1.02);
+    transition:0.3s;
+}
+
+/* SMALL NOTE */
+#voice::after {
+    content:"Close your eyes while listening 💖";
+    margin-top:25px;
+    color:#ff4d88;
+    font-style:italic;
+    font-size:1rem;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro">
+<h1 style="font-size:3em;">AICHU PIE ❤️</h1>
+<p>MANY MANY HAPPY RETURNS OF THE DAY MY JAAN</p>
+<button class="btn" onclick="enter()">CHINTI MINTI 💖</button>
+</div>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+<source src="your-song.mp3">
+</audio>
+
+<!-- NAV -->
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About You</a>
+<a href="#story">Story</a>
+<a href="#memories">Memories</a>
+<a href="#voice">Voice</a>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+<h1>Happy Birthday MRS. AISHWARYA PRAJWAL ❤️</h1>
+
+<div class="big-heart" onclick="burst(); increaseLove();">💖</div>
+
+<button class="btn" onclick="playStory()">Play Our Story 🎥</button>
+
+<div id="progress"><div id="fill"></div></div>
+
+<button class="btn" onclick="openModal('homeModal')">Open My Heart Baby 💖</button>
+
+<div class="card">
+<p>You are my everything my dear wife. This birthday I thought of making it a bit different.So I wish you all the best for your future. I hope that all your wishes come true this year and may it be very prosperous for you. I love you my dear wife my dear darls my dear darlingu. Happy Birthday chinnu mari 🥳🥳🥳🥳.</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<h2>About You MY DEAR AICU 💖</h2>
+<div class="card">
+<p>AICHU AICHU AICHU<br>
+    Here in this para I want to tell a few words about you. You are a very kind hearted soul who does not wish bad about anyone no matter who it is even if it your enemy. You are one in a billion person and very special person. You look after me like I am a baby and even though I hurt you always you always take care of me. You are the best AICHU. Your personality is very strong and inspiring and I know it will always keep getting better and better (Although it is already the best). I hope you always stay (I will make sure you do thats different). Happy Birthday my JAANEMAN😍.
+</p><br><br>
+<p>CUTUCUTCUTUCUTUCUTU 😍 <br>
+    Here in this para I want to tell what makes you special, but I am confused a lot here because there is nothing in particular about you that makes you special, because everything about you I mean everything about you is special, in fact you yourself are so special. I Love You so much my dear AICHU PIE and I will always love forever for infinity.
+</p><br><br>
+<p>LOVE YOU BABY BABY ❤️❤️❤️❤️<br>
+    Here in this para I want to tell you why I Love You. Again I am again confused here because I don't need any reasons to love you. I Love You for everything about you every single thing I mean it baby. I Love You so much and I will always keep loving you forever like this only and my love for you will always keep growing forever and will never ever decrease no matter what happens in our life. I was supposed to write about why I love you but since I have no particular reasons I am writing about my feelings towards you heheheheehee 😜😜😜😜😍🥰😘😘 sooo sorry. I will stand beside you and support you in every aspect of our life and will never leave your side no matter what happens. Just don't worry about anything because you have got your hubby who will take care of everything along with you ofcourse because we are always one. I will try my best to always keep you happy and make your life comfortable and I will try my best to take care of you like a queen and will be your king forever. I love you so much muddu mari chinnu mari gundu mari darlingu darlsu my lifu my wifu. Muaaaaaahhhhhhh 😜😘❤️🥳😍🥰🫶🫶🫰🫰🫰🫀.
+</p>
+</div>
+</section>
+
+<!-- STORY -->
+
+<section id="story">
+<div class="card">
+<h2>AICHU PAJJU 💞</h2>
+<h3>Stories Of AICHU PAJJU</h3>
+<p>There are many stories about us but I have written about 2 of the best stories that has happened and because of which I fell for you again and again.</p>
+<p>
+    <h4>STORY ONE</h4>
+    So this is about the story when I was very down in my life and was alone without having anyone for myself to talk to, to talk with, it is at that time when you entered my life and changed my life completely from being a depressed sad to happy cheerful funny energetic and lovely. You came into my life and made me become a better person and you have made me a better person. You helped me decrese my anger, made me think about others and many more things. SO this is the story through which you entered my life and everything changed towards a good direction. I still remember the day of BAR CAMP which helped us get close to each other. I never that I would start loving you so much that I would never be able to live without you. So this is one of many beautiful stories about us that I wanted to share 😜😘❤️🥳😍🥰.
+</p>
+<p>
+    <h4>STORY TWO</h4>
+    So this is about the story when I was down in my life when I lost my second grandfather as well in my life which shattered me like anything. I was not able to show my emotons I was not able be how I was feeling. At that time you were the only who knew how I was feeling and took care of me without thinking about anything else. Even though you were having many tensions yourself you still thought of me and stood by me and eased me and made me feel that he would be proud of me. So this is the second memory which is very special for me and which I wanted and felt like sharing 🫶🫶🫰🫰🫰🫀.
+</p>
+</div>
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories">
+<h2>Memories 📸</h2>
+
+<img src="https://drive.google.com/thumbnail?id=1QAcZyvmNkov_v4CHVe0IL-HLogImee-_&sz=w1000" width="200">
+<img src="https://drive.google.com/thumbnail?id=13kr_5uxLnHGcLRPG1Xe1nsl23rn6tq3P&sz=w1000" width="200">
+<br><br>
+<img src="https://drive.google.com/thumbnail?id=1u2oFGl1kAUBfnqLozd4KL5ydZ-w3V996&sz=w1000" width="200">
+<img src="https://drive.google.com/thumbnail?id=1BhvCNr7h254D-_Wdf0RqJnwRAPktHttK&sz=w1000" width="200">
+<br><br>
+<img src="https://drive.google.com/thumbnail?id=1-lTrqjfGM-qlThAYO3tqeApgAj4Jv_98&sz=w1000" width="200">
+<img src="https://drive.google.com/thumbnail?id=1teHZXePY_kmJ_P8OPFI9bdU0jtQeHMHB&sz=w1000" width="200">
+<br><br>
+<img src="https://drive.google.com/thumbnail?id=1HKjK2g5R7KnHiCkjXvQJUd97wGEN7Leg&sz=w1000" width="200">
+<img src="https://drive.google.com/thumbnail?id=1oGWdFgQkb2KZY6zEwWuYZVYwAYEhjHQQ&sz=w1000" height="266.5" width="200">
+
+<br><br>
+
+
+<h2>A Glimpse of US 💖</h2>
+<!-- <video width="80%" controls style="border-radius:20px;">
+<source src="https://drive.google.com/file/d/15kJV41v8-aHQKYfZN9N1tDChvKu684Fe/preview">
+</video> -->
+
+<iframe
+src="https://drive.google.com/file/d/15kJV41v8-aHQKYfZN9N1tDChvKu684Fe/preview"
+width="80%"
+height="480"
+allow="autoplay">
+</iframe>
+
+<br><br>
+
+<br><br>
+
+<div class="memory-buttons">
+
+<button class="btn" onclick="openMemory('memory1')">
+Favorite Memory 💖
+</button>
+
+<button class="btn" onclick="openMemory('memory2')">
+Favorite Day 🌸
+</button>
+
+<button class="btn" onclick="openMemory('memory3')">
+Ajeeb Moment ✨
+</button>
+
+</div>
+</section>
+
+<!-- VOICE -->
+
+<section id="voice">
+<h2>Things I feel for you 🎙️</h2>
+<h3>Use of headphones recommended very very very highly 🤪🤪🤪</h3>
+<audio controls id="voiceAudio">
+<source src="WhatsApp Audio 2026-05-10 at 6.03.51 PM.mp3">
+</audio>
+<!-- <iframe
+src="https://drive.google.com/file/d/1acdLoK573o9g7Sd8yg4RLmlEWt7T4rRI/preview"
+width="300"
+height="80"
+allow="autoplay"> -->
+</iframe>
+</section>
+
+<!-- FINAL -->
+
+<section id="final">
+<h1>Forever and Ever With You Always ❤️</h1>
+<button class="btn" onclick="openModal('finalModal')">
+One Last Thing 💍
+</button>
+</section>
+
+<!-- MODALS -->
+
+<div id="homeModal" class="modal" onclick="closeModal(event,'homeModal')">
+<div class="modal-content">
+<h2>For MY AICU ❤️</h2>
+<p>You are the most beautiful part of my life.I can never ever think about living a life without you.You are the bestest part that could ever happen to me in my entire life.You are strong and you are hardworking, so don't worry about anything everything will go well for you and you will be very successful in your life and I will be the living proof of that forever.Muaaaaah, Love you reee, Many more Happy Returns of the again gundu mari chinnu mari muddu mari.</p>
+<button class="btn" onclick="closeModal(null,'homeModal')">Close</button>
+</div>
+</div>
+
+<div id="finalModal" class="modal" onclick="closeModal(event,'finalModal')">
+<div class="modal-content">
+<h2>My Promise 💍</h2>
+<p>I will choose you every single day ❤️ no matter what happens. I will always try to give you the best of everything that is there in this world and take care of you with atmost care and concern. I will never leave your side and I will always support you in everything you do. I will also help you in your coding hehehehehehehe. You are my one and only girl in my entire life in all janmas. Love you sooooooo much..</p>
+<button class="btn" onclick="closeModal(null,'finalModal')">Close</button>
+</div>
+</div>
+
+<!-- MEMORY MODALS -->
+
+<div id="memory1" class="modal" onclick="closeModal(event,'memory1')">
+<div class="modal-content">
+
+<h2>Favorite Memory 💖</h2>
+
+<img src="https://drive.google.com/thumbnail?id=11NljT7Wb1Xvmwb_F1UoTopP1sl1fn-tr&sz=w1000" width="300" style="border-radius:15px;">
+
+<p>
+This image defines many many grest memories that we create everyday. Those long hours of gmeet sessions that we have everyday that are filled with joy laughter binge and everything is very special to me and I enjoy a lot and am always happy for such sessions. I hope we will have such funfiled gmeet sessions always and we create many more memories untill the day we finally tie knot and become one officially. Love you so much my muddu Muaaaaaahhhhhhh.
+</p>
+
+<button class="btn" onclick="closeModal(null,'memory1')">Close</button>
+
+</div>
+</div>
+
+
+<div id="memory2" class="modal" onclick="closeModal(event,'memory2')">
+<div class="modal-content">
+
+<h2>Favorite Day 🌸</h2>
+
+<img src="https://drive.google.com/thumbnail?id=1YqKhGKvDDxi--b8uLJivmBC3ufbYAVUD&sz=w1000" width="270" height="300" style="border-radius:15px;">
+
+<p>
+This picture of us together defines infinite memories of us and it is one of many untaken photos of us. This of one those days when we meet in bangalore without telling anyone and it is taken in Jayadeva Metro Station Yellow line. We have so much fun everytime we meet without telling anyone and we create so many cherishable memories. I am falling short of words to describe the memories but I know one thing that we haave so much fun and are always happy with each other. In days like such in the photo we eat drink laugh cry get angry scold hit pinch and do everything but at the end it is fun and we end up being happy as always.🫶❤️🥰😍🫰🥳
+</p>
+
+<button class="btn" onclick="closeModal(null,'memory2')">Close</button>
+
+</div>
+</div>
+
+
+<div id="memory3" class="modal" onclick="closeModal(event,'memory3')">
+<div class="modal-content">
+
+<h2>Ajeeb Moment ✨</h2>
+
+<img src="https://drive.google.com/thumbnail?id=1XFt9GS7RHeiKznFjG5cY4gQFb28qYCuI&sz=w1000" width="200" height="300" style="border-radius:15px;">
+
+<p>
+I think you remember this photo of ours at Pykara falls. We just had a fight but when I asked we will click a photo you posed for the photo without any second thought even though you were very angry with me at that moment. This is one of many infinite reasons why I love you. You never drag things out and never let ousiders know wht is happening between us. I wanted to share about this memory so I put it as ajeeb , as it was ajeeb. Heheheheheheheee 😝😝😝🥹🥹🥹🫰🫰🫰.
+</p>
+
+<button class="btn" onclick="closeModal(null,'memory3')">Close</button>
+
+</div>
+</div>
+
+<script>
+
+// ENTER
+function enter(){
+document.getElementById("intro").style.display="none";
+document.getElementById("bgMusic").play();
+}
+
+// CLICK HEARTS
+document.addEventListener("click", function(e){
+if(e.target.closest(".modal-content") || e.target.tagName==="BUTTON" || e.target.closest("nav")) return;
+
+for(let i=0;i<10;i++){
+let h=document.createElement("div");
+h.innerHTML=["💖","💕","💘","🫰","😘","🫶"][Math.floor(Math.random()*3)];
+h.className="heart";
+
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+
+let angle=Math.random()*2*Math.PI;
+let distance=50+Math.random()*120;
+
+h.animate([
+{transform:"translate(0,0)",opacity:1},
+{transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px)`,opacity:0}
+],{duration:800});
+
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),800);
+}
+
+// MESSAGE
+let msgs=["I love you ❤️","You are my peace 💖","Forever yours 💕","Aiccchhhyyyyyyyyyuuuuuuuuuuuuuuu Pie 🫶","Aicuuuuuuu I love you 😘","You mean the infinity to me 🫰"];
+let m=document.createElement("div");
+m.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+m.className="msg";
+
+m.style.left=e.clientX+"px";
+m.style.top=e.clientY+"px";
+
+document.body.appendChild(m);
+setTimeout(()=>m.remove(),1500);
+});
+
+// BURST
+function burst(){
+for(let i=0;i<50;i++){
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.className="heart";
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+}
+}
+
+// PROGRESS
+let fill=document.getElementById("fill");
+let progress=0;
+
+function increaseLove(){
+progress+=10;
+fill.style.width=progress+"%";
+
+if(progress>=100){
+alert("My heart beats and is alive for and because of you ❤️");
+progress=0;
+fill.style.width="0%";
+}
+}
+
+// STORY SCROLL
+function playStory(){
+const sections=["about","story","memories","voice","final"];
+let i=0;
+
+function scrollNext(){
+if(i>=sections.length) return;
+
+let el=document.getElementById(sections[i]);
+let y=el.getBoundingClientRect().top+window.scrollY-100;
+
+window.scrollTo({top:y,behavior:"smooth"});
+
+i++;
+setTimeout(scrollNext,1800);
+}
+
+scrollNext();
+}
+
+// SECRET
+document.addEventListener("dblclick",()=>{
+alert("You are my happiness ❤️");
+});
+
+// MODAL
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+function closeModal(e,id){
+if(e && e.target.id!==id) return;
+document.getElementById(id).style.display="none";
+}
+
+</script>
+
+</body>
+</html>
